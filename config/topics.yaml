@@ -1,0 +1,60 @@
+# 8 个固定 MeowPush 话题定义（7 垂直 + 1 综合总览）
+# 注意：MeowPush 新增话题不会自动加入存量订阅者列表，上线后请保持 slug 稳定。
+
+topics:
+  - slug: official_live
+    name: 官方 Live 与票务
+    env_var: MEOWPUSH_TOPIC_OFFICIAL_LIVE
+    description: 企划官方 Live 决定、海外公演、先行抽选/一般发售与截止倒计时提醒
+    max_items_per_push: 6
+    push_when_empty: false
+
+  - slug: fan_live
+    name: 邦 Only 与同人 Live
+    env_var: MEOWPUSH_TOPIC_FAN_LIVE
+    description: 国内邦 Only、同人展与民间高质量乐队线下 Live（如沪杭对邦等）
+    max_items_per_push: 6
+    push_when_empty: false
+
+  - slug: music_anime
+    name: 音乐与动画
+    env_var: MEOWPUSH_TOPIC_MUSIC_ANIME
+    description: 新专辑/单曲/配信发布、动画制作决定与番剧/剧场版更新消息
+    max_items_per_push: 6
+    push_when_empty: false
+
+  - slug: merch_collab
+    name: 周边与联动
+    env_var: MEOWPUSH_TOPIC_MERCH_COLLAB
+    description: 企划联动（如 Animate Cafe、线下快闪预约）与 GSC 娃娃等周边新品/再版
+    max_items_per_push: 6
+    push_when_empty: false
+
+  - slug: game
+    name: 手游情报
+    env_var: MEOWPUSH_TOPIC_GAME
+    description: BanG Dream! Our Notes 与少女乐团派对（GBP）重要活动、卡池与生放送
+    max_items_per_push: 5
+    push_when_empty: false
+
+  - slug: birthday
+    name: 生日日历
+    env_var: MEOWPUSH_TOPIC_BIRTHDAY
+    description: 少女乐队企划角色与声优生日提醒（当日有生日才推送）
+    max_items_per_push: 8
+    push_when_empty: false
+
+  - slug: social_fanwork
+    name: 社媒与二创精选
+    env_var: MEOWPUSH_TOPIC_SOCIAL_FANWORK
+    description: 声优/官号/优质民间号重点动态、高热度二创与社区热议精选
+    max_items_per_push: 5
+    push_when_empty: false
+
+  - slug: daily_overview
+    name: 每日精选总览
+    env_var: MEOWPUSH_TOPIC_DAILY_OVERVIEW
+    description: 当日全站 Top 精选一条看全，适合只想收一条综合日报的订阅者
+    max_items_per_push: 7
+    push_when_empty: false
+    is_overview: true

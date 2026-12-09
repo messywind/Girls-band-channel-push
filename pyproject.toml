@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "girls-band-channel-push"
+version = "0.1.0"
+description = "Girls Band news aggregator & daily topic push service for MeowPush channels"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "PyYAML>=6.0.1",
+    "pydantic>=2.7.0",
+    "beautifulsoup4>=4.12.3",
+    "feedparser>=6.0.11",
+    "Jinja2>=3.1.4",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+]
+
+[project.scripts]
+gbpush = "gbpush.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

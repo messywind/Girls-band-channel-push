@@ -1,0 +1,88 @@
+# 数据源配置（Phase 1 高稳官方源 + RSSHub 扩展位）
+# 覆盖企划：BanG Dream! 全系列 + GIRLS BAND CRY + 孤独摇滚！
+
+franchises:
+  - BanG Dream!
+  - GIRLS BAND CRY
+  - 孤独摇滚！
+
+collectors:
+  birthdays:
+    enabled: true
+    file: data/birthdays.yaml
+
+  bestdori:
+    enabled: true
+    # 0=JP, 1=EN, 2=TW, 3=CN, 4=KR；默认跟踪日服(0)与国服(3)
+    servers: [0, 3]
+    lookahead_days: 3
+    lookback_days: 2
+
+  ournotes:
+    enabled: true
+    wp_api_url: https://bang-dream-on.bushimo.jp/wp-json/wp/v2/posts
+    per_page: 12
+    lookback_days: 7
+
+  official_sites:
+    enabled: true
+    lookback_days: 7
+    sites:
+      - id: girls_band_cry_news
+        name: GIRLS BAND CRY 官网
+        franchise: GIRLS BAND CRY
+        url: https://girls-band-cry.com/news/
+        parser: gbc_news
+      - id: bocchi_rocks_news
+        name: 孤独摇滚！官网
+        franchise: 孤独摇滚！
+        url: https://bocchi.rocks/news/
+        parser: bocchi_news
+      - id: bang_dream_news
+        name: BanG Dream! 官网
+        franchise: BanG Dream!
+        url: https://bang-dream.com/news
+        parser: bang_dream_news
+
+  # RSS / RSSHub 订阅源：在填好 X List ID / B站小号聚合路由后将 enabled 改为 true
+  # 推荐使用 ${RSSHUB_BASE_URL} 占位符，由程序自动替换为内网 RSSHub 地址
+  rss_feeds:
+    enabled: true
+    lookback_hours: 36
+    feeds:
+      # --- 示例模板（按需填入你的真实 List ID / UID 后取消 enabled: false） ---
+      - id: x_list_official
+        name: X 官方与企划聚合 List
+        franchise: 综合
+        default_topic: official_live
+        url: "${RSSHUB_BASE_URL}/twitter/list/REPLACE_WITH_OFFICIAL_LIST_ID"
+        enabled: false
+
+      - id: x_list_seiyuu
+        name: X 声优与成员聚合 List
+        franchise: 综合
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/list/REPLACE_WITH_SEIYUU_LIST_ID"
+        enabled: false
+
+      - id: x_list_merch_collab
+        name: X 周边与联动聚合 List (GSC/Animate Cafe等)
+        franchise: 综合
+        default_topic: merch_collab
+        url: "${RSSHUB_BASE_URL}/twitter/list/REPLACE_WITH_MERCH_LIST_ID"
+        enabled: false
+
+      - id: bilibili_follow_official
+        name: B站官号与邦Only主办方关注动态
+        franchise: 综合
+        default_topic: social_fanwork
+        # 建议用小号统一关注核心官号、邦Only主办方与民间乐队，大幅降低请求次数防 412/-352
+        url: "${RSSHUB_BASE_URL}/bilibili/followings/dynamic/REPLACE_WITH_BILI_UID"
+        enabled: false
+
+      - id: bilibili_bang_dream_official
+        name: BanG Dream! 官方 B站动态
+        franchise: BanG Dream!
+        default_topic: official_live
+        url: "${RSSHUB_BASE_URL}/bilibili/user/dynamic/434194426"
+        enabled: false
