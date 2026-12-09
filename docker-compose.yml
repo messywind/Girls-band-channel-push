@@ -1,8 +1,23 @@
 services:
+  gbpush:
+    build: .
+    # Linux 宿主机网络模式：可直接复用宿主机 127.0.0.1:1200 上已运行的 RSSHub，不占用额外端口
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+      - ./site:/app/site
+    # 配合宿主机 cron 调用：`docker compose run --rm gbpush run-daily --no-publish-site`
+    profiles: ["cli"]
+
+  # 可选：如果服务器还没有 RSSHub，可用 `docker compose --profile bundled-rsshub up -d` 单独拉起
   redis:
     image: redis:7-alpine
     restart: unless-stopped
     command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    profiles: ["bundled-rsshub"]
     networks:
       - gbnet
 
@@ -12,37 +27,17 @@ services:
     depends_on:
       - redis
     ports:
-      # 仅监听本机回环，不对外网暴露自建 RSSHub
-      - "127.0.0.1:1200:1200"
+      - "127.0.0.1:${RSSHUB_HOST_PORT:-1201}:1200"
     environment:
       NODE_ENV: production
       CACHE_TYPE: redis
       REDIS_URL: redis://redis:6379/
       CACHE_EXPIRE: 1800
-      # X (Twitter) 小号凭证（建议使用 List 路由降频）
       TWITTER_AUTH_TOKEN: ${TWITTER_AUTH_TOKEN:-}
       TWITTER_COOKIE: ${TWITTER_COOKIE:-}
-      # 若需 B站 Cookie，请按实际小号 UID 添加，例如：
-      # BILIBILI_COOKIE_12345678: ${BILIBILI_COOKIE:-}
+    profiles: ["bundled-rsshub"]
     networks:
       - gbnet
-
-  gbpush:
-    build: .
-    depends_on:
-      - rsshub
-    env_file:
-      - .env
-    environment:
-      RSSHUB_BASE_URL: http://rsshub:1200
-    volumes:
-      - ./config:/app/config:ro
-      - ./data:/app/data
-      - ./site:/app/site
-    networks:
-      - gbnet
-    # 配合宿主机 cron 调用：`docker compose run --rm gbpush run-daily`
-    profiles: ["cli"]
 
 networks:
   gbnet:
