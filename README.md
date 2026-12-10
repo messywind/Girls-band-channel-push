@@ -1,6 +1,6 @@
 # Girls-band-channel-push
 
-少女乐队国内外情报聚合与 **MeowPush 自建频道** 分话题每日推送服务。
+少女乐队国内外情报聚合与 **MeowPush 自建频道** 分话题推送服务。
 
 - **覆盖企划**：`BanG Dream!` 全系列（含老邦、MyGO!!!!!、Ave Mujica、Our Notes 等） · `GIRLS BAND CRY` · `孤独摇滚！`
 - **推送模式**：**MeowPush 分话题精炼摘要 + GitHub Pages 纯静态日报详情页**（完美规避 MeowPush 2,048 字节正文与单跳转链接限制，且前端零密钥暴露）
@@ -34,14 +34,21 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 
-# 运行单元测试
-pytest
+# 每次改完代码后运行离线回归测试
+./scripts/test.sh
 
 # 执行一次完整演练（抓取真实官网/Bestdori/OurNotes/生日库 → 生成 site/ → 终端预览推送内容）
 gbpush run-daily --dry-run
 ```
 
 生成的静态日报页位于 `site/daily/<YYYY-MM-DD>/index.html`，可直接用浏览器打开预览。
+
+回归脚本覆盖采集与去重、LLM 降级、日报和归档生成、推送预览、定时推送、准实时重试、幂等、限流与故障恢复。测试使用临时配置、数据库和站点目录，HTTP 请求使用模拟响应。脚本会优先使用项目的 `.venv`，失败时返回非零退出码。
+
+```bash
+./scripts/test.sh -k realtime  # 只跑准实时相关用例
+./scripts/test.sh -x           # 遇到首个失败即停止
+```
 
 ---
 
@@ -59,12 +66,13 @@ cp .env.example .env
 # - TWITTER_COOKIE / BILIBILI_COOKIE（可选，用于自建 RSSHub 社媒采集）
 ```
 
-### 第二步：启动自建 RSSHub + Redis
+### 第二步：连接 RSSHub
+
+宿主机已有 RSSHub 时，默认复用 `127.0.0.1:1200`。如果需要启动仓库配套的 RSSHub 与 Redis，把 `.env` 中的 `RSSHUB_BASE_URL` 改为 `http://127.0.0.1:1201`，然后执行：
 
 ```bash
-docker compose up -d redis rsshub
-# 检查本机 RSSHub 是否就绪（仅监听 127.0.0.1:1200，不暴露公网）
-curl -I http://127.0.0.1:1200/
+docker compose --profile bundled-rsshub up -d
+curl -I http://127.0.0.1:1201/
 ```
 
 **香港 VPS 跑 RSSHub 防风控要点**：
@@ -73,19 +81,26 @@ curl -I http://127.0.0.1:1200/
 
 ### 第三步：配置宿主机定时任务（Crontab）
 
-建议每天多次采集（避免错过快讯）+ 每天固定时间统一出刊推送：
+部署更新后，先在宿主机执行 `docker compose build gbpush` 和 `mkdir -p logs`。用以下三条替换旧的每 4 小时采集及全话题日报任务。示例使用北京时间（宿主机 cron 时区为 `Asia/Shanghai`）。
 
 ```cron
-# 每 4 小时采集并处理一次
-0 */4 * * * cd /path/to/Girls-band-channel-push && docker compose run --rm gbpush collect && docker compose run --rm gbpush process >> logs/collect.log 2>&1
+# 全天每 30 分钟采集，按话题合批推送新资讯，无新资讯时静默
+*/30 * * * * cd /path/to/Girls-band-channel-push && docker compose run --rm gbpush run-realtime >> logs/realtime.log 2>&1
 
-# 每天北京时间 20:00 生成日报页、发布到 gh-pages 并按话题错峰推送（每话题间隔 65 秒）
-0 20 * * * cd /path/to/Girls-band-channel-push && docker compose run --rm gbpush run-daily >> logs/daily.log 2>&1
+# 每天 09:00 推送当天生日
+0 9 * * * cd /path/to/Girls-band-channel-push && docker compose run --rm gbpush run-daily --scheduled birthday >> logs/daily.log 2>&1
+
+# 每天 20:00 推送精选总览及即将截止的票务提醒
+0 20 * * * cd /path/to/Girls-band-channel-push && docker compose run --rm gbpush run-daily --scheduled evening >> logs/daily.log 2>&1
 ```
+
+如果宿主机 cron 使用 UTC，保留每 30 分钟的表达式，把两条固定时刻分别改为 `0 1 * * *` 和 `0 12 * * *`。
+
+首次准实时运行默认回溯 36 小时，已通过日报推送的资讯会跳过。后续运行按话题合并尚未发送的资讯。RSSHub 缓存及频道限流可能延长实际推送时间。MeowPush 要求同一频道两次发布至少间隔 60 秒，并限制每个话题滚动 24 小时内 5 次、每个频道 20 次。限流期间的快讯批次保留在 SQLite 中，下一次符合重试时间的轮询会重新提交。晚间总览也会收录当天已推送的快讯。
 
 ### 第四步：开启 GitHub Pages
 
-1. 首次运行后将 `site/` 通过 `scripts/publish_gh_pages.sh` 推送至 `gh-pages` 分支（或开启 `.env` 中 `ENABLE_GH_PAGES_PUBLISH=1`）。
+1. 首次运行后将 `site/` 通过 `scripts/publish_gh_pages.sh` 推送至 `gh-pages` 分支。若开启 `.env` 中的 `ENABLE_GH_PAGES_PUBLISH=1`，流水线会在发送前发布详情页。使用 Docker 时，需为容器配置可写入该分支的 Git 凭据。
 2. 在 GitHub 仓库 `Settings -> Pages` 中选择 `Deploy from a branch`，分支选 `gh-pages` / `/ (root)`，即可获得免费 `https://` 日报详情页。
 3. （未来如需切到自己香港服务器的 Nginx 域名，只需修改 `.env` 的 `SITE_BASE_URL` 并让 Nginx 指向 `site/` 目录即可。）
 
@@ -100,5 +115,7 @@ gbpush build-site                      # 仅重新生成静态日报页
 gbpush push --dry-run                  # 仅预览 MeowPush 推送内容与字节数
 gbpush push --revision 2               # 如需当日重发修订版，递增幂等版本号
 gbpush run-daily --dry-run             # 全流程演练
+gbpush run-realtime --dry-run          # 预览尚未推送的快讯
+gbpush run-realtime                    # 立即执行一轮准实时采集和推送
 gbpush health                          # 查看各采集器最近抓取数与连续失败次数
 ```

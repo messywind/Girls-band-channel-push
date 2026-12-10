@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterable
 from datetime import datetime, timedelta, timezone
 
 from gbpush.config import AppConfig
 from gbpush.meowpush import build_channel_content
 from gbpush.models import DigestEntry, StoredItem, TopicConfig, TopicDigest
-from gbpush.storage import Storage
+from gbpush.storage import DEFAULT_LOOKBACK_HOURS, Storage
 
 TOPIC_EMOJI = {
     "official_live": "🎸",
@@ -38,7 +39,7 @@ def _to_digest_entry(item: StoredItem, *, is_deadline_reminder: bool = False) ->
     )
 
 
-def _format_topic_message(
+def format_topic_message(
     digest_date: str,
     topic: TopicConfig,
     entries: list[DigestEntry],
@@ -98,17 +99,60 @@ def _format_topic_message(
     )
 
 
+def build_realtime_digests(
+    config: AppConfig,
+    storage: Storage,
+    *,
+    now: datetime,
+    started_at: datetime | None,
+) -> list[TopicDigest]:
+    now = now.astimezone(config.tz)
+    digest_date = now.date().isoformat()
+    items = storage.get_items_for_digest(
+        digest_date,
+        now=now,
+        realtime_started_at=started_at,
+        realtime_only=True,
+    )
+    grouped: dict[str, list[DigestEntry]] = defaultdict(list)
+    for item in items:
+        if item.topic_slug and item.source_id != "birthdays":
+            grouped[item.topic_slug].append(_to_digest_entry(item))
+    return [
+        format_topic_message(
+            digest_date,
+            topic,
+            grouped[topic.slug],
+            f"{config.site_base_url}/daily/{digest_date}/#{topic.slug}",
+            config.tz,
+        )
+        for topic in config.topics
+        if not topic.is_overview and topic.slug != "birthday" and grouped.get(topic.slug)
+    ]
+
+
 def build_daily_digests(
     config: AppConfig,
     storage: Storage,
     *,
     now: datetime,
-    lookback_hours: int = 36,
+    lookback_hours: int = DEFAULT_LOOKBACK_HOURS,
+    hybrid: bool = False,
+    include_item_hashes: Iterable[str] | None = None,
 ) -> list[TopicDigest]:
     local_now = now.astimezone(config.tz)
     digest_date = local_now.strftime("%Y-%m-%d")
 
-    items = storage.get_items_for_digest(digest_date, lookback_hours=lookback_hours)
+    day_start = local_now.replace(hour=0, minute=0, second=0, microsecond=0)
+    previous_overview = day_start.replace(hour=20) - timedelta(days=1)
+    items = storage.get_items_for_digest(
+        digest_date,
+        lookback_hours,
+        now=local_now,
+        include_published_since=previous_overview if hybrid else None,
+        realtime_started_at=storage.get_realtime_started_at() if hybrid else None,
+        include_item_hashes=include_item_hashes,
+    )
 
     # Inject T-1 deadline reminders (deadlines within next 30 hours)
     now_utc = local_now.astimezone(timezone.utc)
@@ -144,7 +188,7 @@ def build_daily_digests(
             reverse=True,
         )
         topic_url = f"{config.site_base_url}/daily/{digest_date}/#{topic.slug}"
-        digest = _format_topic_message(digest_date, topic, entries, topic_url, config.tz)
+        digest = format_topic_message(digest_date, topic, entries, topic_url, config.tz)
         digests.append(digest)
         # Contribute top 2 items per vertical topic into overview pool
         overview_pool.extend(entries[:2])
@@ -166,7 +210,7 @@ def build_daily_digests(
             dedup_overview.append(entry)
         overview_url = f"{config.site_base_url}/daily/{digest_date}/"
         digests.append(
-            _format_topic_message(
+            format_topic_message(
                 digest_date,
                 topic,
                 dedup_overview[: topic.max_items_per_push],

@@ -1,437 +1,995 @@
-# 少女乐队角色与声优生日库（MM-DD）
-# 覆盖企划：BanG Dream! 全系列 / GIRLS BAND CRY / 孤独摇滚！
-# 可随时增补新登场乐队与角色，系统每日按本地日期精准触发推送。
+# 少女乐队成员与声优生日（MM-DD）
+# 按乐队收录公开可核实的月日。url 指向角色资料或声优生日来源。
+# 生日未知的成员不建立提醒条目。
 
 entries:
-  # ==================== GIRLS BAND CRY (TOGENASHI TOGEARI) ====================
+
+  # GIRLS BAND CRY — TOGENASHI TOGEARI
   - date: "10-24"
     kind: character
     name: 井芹仁菜
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
     role: Vo.
-    url: https://girls-band-cry.com/
+    url: https://girls-band-cry.com/character/nina/
   - date: "12-09"
     kind: character
     name: 河原木桃香
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
     role: Gt.
-    url: https://girls-band-cry.com/
+    url: https://girls-band-cry.com/character/momoka/
   - date: "04-27"
     kind: character
     name: 安和昴
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
     role: Dr.
-    url: https://girls-band-cry.com/
-  - date: "08-19"
+    url: https://girls-band-cry.com/character/subaru/
+  - date: "03-22"
     kind: character
     name: 海老冢智
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
     role: Key.
-    url: https://girls-band-cry.com/
+    url: https://girls-band-cry.com/character/tomo/
   - date: "06-28"
     kind: character
     name: 露帕（ルパ）
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
     role: Ba.
-    url: https://girls-band-cry.com/
-  - date: "07-04"
+    url: https://girls-band-cry.com/character/rupa/
+  - date: "11-13"
     kind: seiyuu
     name: 理名（井芹仁菜 役）
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
-    url: https://girls-band-cry.com/
-  - date: "07-06"
+    url: https://ja.wikipedia.org/wiki/%E3%83%88%E3%82%B2%E3%83%8A%E3%82%B7%E3%83%88%E3%82%B2%E3%82%A2%E3%83%AA
+  - date: "09-26"
     kind: seiyuu
     name: 夕莉（河原木桃香 役）
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
-    url: https://girls-band-cry.com/
-  - date: "03-11"
+    url: https://ja.wikipedia.org/wiki/%E3%83%88%E3%82%B2%E3%83%8A%E3%82%B7%E3%83%88%E3%82%B2%E3%82%A2%E3%83%AA
+  - date: "11-07"
     kind: seiyuu
     name: 美怜（安和昴 役）
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
-    url: https://girls-band-cry.com/
-  - date: "11-04"
+    url: https://ja.wikipedia.org/wiki/%E3%83%88%E3%82%B2%E3%83%8A%E3%82%B7%E3%83%88%E3%82%B2%E3%82%A2%E3%83%AA
+  - date: "08-23"
     kind: seiyuu
     name: 凪都（海老冢智 役）
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
-    url: https://girls-band-cry.com/
-  - date: "10-22"
+    url: https://ja.wikipedia.org/wiki/%E3%83%88%E3%82%B2%E3%83%8A%E3%82%B7%E3%83%88%E3%82%B2%E3%82%A2%E3%83%AA
+  - date: "12-22"
     kind: seiyuu
     name: 朱李（露帕 役）
     franchise: GIRLS BAND CRY
     band: TOGENASHI TOGEARI
-    url: https://girls-band-cry.com/
+    url: https://ja.wikipedia.org/wiki/%E3%83%88%E3%82%B2%E3%83%8A%E3%82%B7%E3%83%88%E3%82%B2%E3%82%A2%E3%83%AA
 
-  # ==================== 孤独摇滚！ (结束乐队) ====================
+  # GIRLS BAND CRY — Diamond Dust
+  # 角色官网未列出生日，收录已核实的声优生日。
+  - date: "01-28"
+    kind: seiyuu
+    name: 近藤玲奈（ヒナ 役）
+    franchise: GIRLS BAND CRY
+    band: Diamond Dust
+    url: https://www.animatetimes.com/tag/details.php?id=6876
+  - date: "03-23"
+    kind: seiyuu
+    name: 松冈美里（ナナ 役）
+    franchise: GIRLS BAND CRY
+    band: Diamond Dust
+    url: https://www.animatetimes.com/tag/details.php?id=9230
+  - date: "11-24"
+    kind: seiyuu
+    name: 漆山ゆうき（リン 役）
+    franchise: GIRLS BAND CRY
+    band: Diamond Dust
+    url: https://thetv.jp/person/2000040686/
+  - date: "05-09"
+    kind: seiyuu
+    name: 宫白桃子（アイ 役）
+    franchise: GIRLS BAND CRY
+    band: Diamond Dust
+    url: https://stay-luck.com/talent/miyashiro-momoko/
+
+  # 孤独摇滚！ — 结束乐队
   - date: "02-21"
     kind: character
     name: 后藤一里（波奇）
     franchise: 孤独摇滚！
     band: 结束乐队
     role: Gt.
-    url: https://bocchi.rocks/
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
   - date: "05-29"
     kind: character
     name: 伊地知虹夏
     franchise: 孤独摇滚！
     band: 结束乐队
     role: Dr.
-    url: https://bocchi.rocks/
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
   - date: "09-18"
     kind: character
     name: 山田凉
     franchise: 孤独摇滚！
     band: 结束乐队
     role: Ba.
-    url: https://bocchi.rocks/
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
   - date: "04-21"
     kind: character
     name: 喜多郁代
     franchise: 孤独摇滚！
     band: 结束乐队
     role: Vo. & Gt.
-    url: https://bocchi.rocks/
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
   - date: "05-15"
     kind: seiyuu
     name: 青山吉能（后藤一里 役）
     franchise: 孤独摇滚！
     band: 结束乐队
-    url: https://bocchi.rocks/
-  - date: "10-16"
+    url: https://www.animatetimes.com/tag/details.php?id=4045
+  - date: "02-04"
     kind: seiyuu
     name: 铃代纱弓（伊地知虹夏 役）
     franchise: 孤独摇滚！
     band: 结束乐队
-    url: https://bocchi.rocks/
-  - date: "06-29"
+    url: https://www.animatetimes.com/tag/details.php?id=7466
+  - date: "09-29"
     kind: seiyuu
     name: 水野朔（山田凉 役）
     franchise: 孤独摇滚！
     band: 结束乐队
-    url: https://bocchi.rocks/
-  - date: "05-14"
+    url: https://www.animatetimes.com/tag/details.php?id=12059
+  - date: "05-31"
     kind: seiyuu
     name: 长谷川育美（喜多郁代 役）
     franchise: 孤独摇滚！
     band: 结束乐队
-    url: https://bocchi.rocks/
+    url: https://www.animatetimes.com/tag/details.php?id=7235
 
-  # ==================== BanG Dream! — MyGO!!!!! ====================
-  - date: "11-22"
+  # 孤独摇滚！ — SICK HACK
+  - date: "09-28"
     kind: character
-    name: 高松灯
-    franchise: BanG Dream!
-    band: MyGO!!!!!
-    role: Vo.
-    url: https://bang-dream.com/mygo
-  - date: "09-08"
+    name: 广井菊里
+    franchise: 孤独摇滚！
+    band: SICK HACK
+    role: Ba. & Vo.
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
+  - date: "01-01"
     kind: character
-    name: 千早爱音
-    franchise: BanG Dream!
-    band: MyGO!!!!!
+    name: 清水伊莱莎
+    franchise: 孤独摇滚！
+    band: SICK HACK
     role: Gt.
-    url: https://bang-dream.com/mygo
-  - date: "02-22"
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
+  - date: "05-15"
     kind: character
-    name: 要乐奈
-    franchise: BanG Dream!
-    band: MyGO!!!!!
-    role: Gt.
-    url: https://bang-dream.com/mygo
-  - date: "05-27"
-    kind: character
-    name: 长崎爽世
-    franchise: BanG Dream!
-    band: MyGO!!!!!
-    role: Ba.
-    url: https://bang-dream.com/mygo
-  - date: "08-09"
-    kind: character
-    name: 椎名立希
-    franchise: BanG Dream!
-    band: MyGO!!!!!
+    name: 岩下志麻
+    franchise: 孤独摇滚！
+    band: SICK HACK
     role: Dr.
-    url: https://bang-dream.com/mygo
-  - date: "05-03"
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
+  - date: "11-24"
     kind: seiyuu
-    name: 羊宫妃那（高松灯 役）
-    franchise: BanG Dream!
-    band: MyGO!!!!!
-    url: https://bang-dream.com/mygo
-  - date: "04-14"
+    name: 千本木彩花（广井菊里 役）
+    franchise: 孤独摇滚！
+    band: SICK HACK
+    url: https://www.animatetimes.com/tag/details.php?id=3534
+  - date: "04-26"
     kind: seiyuu
-    name: 立石凛（千早爱音 役）
-    franchise: BanG Dream!
-    band: MyGO!!!!!
-    url: https://bang-dream.com/mygo
-  - date: "06-05"
+    name: 天城莎莉（清水伊莱莎 役）
+    franchise: 孤独摇滚！
+    band: SICK HACK
+    url: https://www.animatetimes.com/tag/details.php?id=7962
+  - date: "12-31"
     kind: seiyuu
-    name: 青木阳菜（要乐奈 役）
-    franchise: BanG Dream!
-    band: MyGO!!!!!
-    url: https://bang-dream.com/mygo
-  - date: "05-21"
-    kind: seiyuu
-    name: 小日向美香（长崎爽世 役）
-    franchise: BanG Dream!
-    band: MyGO!!!!!
-    url: https://bang-dream.com/mygo
-  - date: "03-19"
-    kind: seiyuu
-    name: 林鼓子（椎名立希 役）
-    franchise: BanG Dream!
-    band: MyGO!!!!!
-    url: https://bang-dream.com/mygo
+    name: 河濑茉希（岩下志麻 役）
+    franchise: 孤独摇滚！
+    band: SICK HACK
+    url: https://www.animatetimes.com/tag/details.php?id=7162
 
-  # ==================== BanG Dream! — Ave Mujica ====================
-  - date: "06-16"
+  # 孤独摇滚！ — SIDEROS
+  # 本城枫子的生日待核实。
+  - date: "06-02"
     kind: character
-    name: 三角初华（Doloris）
-    franchise: BanG Dream!
-    band: Ave Mujica
+    name: 大槻悠悠子
+    franchise: 孤独摇滚！
+    band: SIDEROS
     role: Gt. & Vo.
-    url: https://bang-dream.com/avemujica
-  - date: "01-14"
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
+  - date: "04-04"
     kind: character
-    name: 若叶睦（Mortis）
-    franchise: BanG Dream!
-    band: Ave Mujica
-    role: Gt.
-    url: https://bang-dream.com/avemujica
-  - date: "04-06"
-    kind: character
-    name: 八幡海铃（Timoris）
-    franchise: BanG Dream!
-    band: Ave Mujica
-    role: Ba.
-    url: https://bang-dream.com/avemujica
-  - date: "06-01"
-    kind: character
-    name: 祐天寺若麦（Amoris）
-    franchise: BanG Dream!
-    band: Ave Mujica
+    name: 長谷川あくび
+    franchise: 孤独摇滚！
+    band: SIDEROS
     role: Dr.
-    url: https://bang-dream.com/avemujica
-  - date: "02-14"
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
+  - date: "08-02"
     kind: character
-    name: 丰川祥子（Oblivionis）
-    franchise: BanG Dream!
-    band: Ave Mujica
-    role: Key.
-    url: https://bang-dream.com/avemujica
-  - date: "03-15"
-    kind: seiyuu
-    name: 佐佐木李子（三角初华 役）
-    franchise: BanG Dream!
-    band: Ave Mujica
-    url: https://bang-dream.com/avemujica
-  - date: "11-26"
-    kind: seiyuu
-    name: 渡濑结月（若叶睦 役）
-    franchise: BanG Dream!
-    band: Ave Mujica
-    url: https://bang-dream.com/avemujica
-  - date: "02-18"
-    kind: seiyuu
-    name: 冈田梦以（八幡海铃 役）
-    franchise: BanG Dream!
-    band: Ave Mujica
-    url: https://bang-dream.com/avemujica
-  - date: "08-31"
-    kind: seiyuu
-    name: 米泽茜（祐天寺若麦 役）
-    franchise: BanG Dream!
-    band: Ave Mujica
-    url: https://bang-dream.com/avemujica
-  - date: "09-10"
-    kind: seiyuu
-    name: 高尾奏音（丰川祥子 役）
-    franchise: BanG Dream!
-    band: Ave Mujica
-    url: https://bang-dream.com/avemujica
+    name: 内田幽幽
+    franchise: 孤独摇滚！
+    band: SIDEROS
+    role: Ba.
+    url: https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%A3%E3%81%A1%E3%83%BB%E3%81%96%E3%83%BB%E3%82%8D%E3%81%A3%E3%81%8F%21
 
-  # ==================== BanG Dream! — Poppin'Party ====================
+  # BanG Dream! — Poppin'Party
   - date: "07-14"
     kind: character
     name: 户山香澄
     franchise: BanG Dream!
     band: Poppin'Party
     role: Gt. & Vo.
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/poppinparty/toyama-kasumi/
   - date: "12-04"
     kind: character
     name: 花园多惠
     franchise: BanG Dream!
     band: Poppin'Party
     role: Gt.
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/poppinparty/hanazono-tae/
   - date: "03-23"
     kind: character
     name: 牛込里美
     franchise: BanG Dream!
     band: Poppin'Party
     role: Ba.
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/poppinparty/ushigome-rimi/
   - date: "05-19"
     kind: character
     name: 山吹沙绫
     franchise: BanG Dream!
     band: Poppin'Party
     role: Dr.
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/poppinparty/yamabuki-saya/
   - date: "10-27"
     kind: character
     name: 市谷有咲
     franchise: BanG Dream!
     band: Poppin'Party
     role: Key.
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/poppinparty/ichigaya-arisa/
   - date: "12-25"
     kind: seiyuu
     name: 爱美（户山香澄 役）
     franchise: BanG Dream!
     band: Poppin'Party
-    url: https://bang-dream.com/
+    url: https://www.animatetimes.com/tag/details.php?id=2590
   - date: "10-10"
     kind: seiyuu
     name: 大塚纱英（花园多惠 役）
     franchise: BanG Dream!
     band: Poppin'Party
-    url: https://bang-dream.com/
+    url: https://www.animatetimes.com/tag/details.php?id=6010
   - date: "10-25"
     kind: seiyuu
     name: 西本里美（牛込里美 役）
     franchise: BanG Dream!
     band: Poppin'Party
-    url: https://bang-dream.com/
+    url: https://www.animatetimes.com/tag/details.php?id=5828
   - date: "09-13"
     kind: seiyuu
     name: 大桥彩香（山吹沙绫 役）
     franchise: BanG Dream!
     band: Poppin'Party
-    url: https://bang-dream.com/
+    url: https://www.animatetimes.com/tag/details.php?id=2833
   - date: "08-17"
     kind: seiyuu
     name: 伊藤彩沙（市谷有咲 役）
     franchise: BanG Dream!
     band: Poppin'Party
-    url: https://bang-dream.com/
+    url: https://www.animatetimes.com/tag/details.php?id=4008
 
-  # ==================== BanG Dream! — Roselia ====================
-  - date: "10-26"
-    kind: character
-    name: 凑友希那
-    franchise: BanG Dream!
-    band: Roselia
-    role: Vo.
-    url: https://bang-dream.com/
-  - date: "03-20"
-    kind: character
-    name: 冰川纱夜
-    franchise: BanG Dream!
-    band: Roselia
-    role: Gt.
-    url: https://bang-dream.com/
-  - date: "08-25"
-    kind: character
-    name: 今井莉莎
-    franchise: BanG Dream!
-    band: Roselia
-    role: Ba.
-    url: https://bang-dream.com/
-  - date: "09-15"
-    kind: character
-    name: 宇田川亚子
-    franchise: BanG Dream!
-    band: Roselia
-    role: Dr.
-    url: https://bang-dream.com/
-  - date: "10-17"
-    kind: character
-    name: 白金燐子
-    franchise: BanG Dream!
-    band: Roselia
-    role: Key.
-    url: https://bang-dream.com/
-  - date: "10-17"
-    kind: seiyuu
-    name: 相羽爱奈（凑友希那 役）
-    franchise: BanG Dream!
-    band: Roselia
-    url: https://bang-dream.com/
-  - date: "03-16"
-    kind: seiyuu
-    name: 工藤晴香（冰川纱夜 役）
-    franchise: BanG Dream!
-    band: Roselia
-    url: https://bang-dream.com/
-  - date: "09-12"
-    kind: seiyuu
-    name: 中岛由贵（今井莉莎 役）
-    franchise: BanG Dream!
-    band: Roselia
-    url: https://bang-dream.com/
-  - date: "10-20"
-    kind: seiyuu
-    name: 樱川惠（宇田川亚子 役）
-    franchise: BanG Dream!
-    band: Roselia
-    url: https://bang-dream.com/
-  - date: "11-08"
-    kind: seiyuu
-    name: 志崎桦音（白金燐子 役）
-    franchise: BanG Dream!
-    band: Roselia
-    url: https://bang-dream.com/
-
-  # ==================== BanG Dream! — Afterglow / PasuPare / HHW / Morfonica / RAS (代表条目，可持续补充) ====================
+  # BanG Dream! — Afterglow
   - date: "04-10"
     kind: character
     name: 美竹兰
     franchise: BanG Dream!
     band: Afterglow
     role: Gt. & Vo.
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/afterglow/mitake-ran/
+  - date: "09-03"
+    kind: character
+    name: 青叶摩卡
+    franchise: BanG Dream!
+    band: Afterglow
+    role: Gt.
+    url: https://bang-dream.bushimo.jp/character/afterglow/aoba-moca/
+  - date: "10-23"
+    kind: character
+    name: 上原绯玛丽
+    franchise: BanG Dream!
+    band: Afterglow
+    role: Ba.
+    url: https://bang-dream.bushimo.jp/character/afterglow/uehara-himari/
+  - date: "04-15"
+    kind: character
+    name: 宇田川巴
+    franchise: BanG Dream!
+    band: Afterglow
+    role: Dr.
+    url: https://bang-dream.bushimo.jp/character/afterglow/udagawa-tomoe/
+  - date: "01-07"
+    kind: character
+    name: 羽泽鸫
+    franchise: BanG Dream!
+    band: Afterglow
+    role: Key.
+    url: https://bang-dream.bushimo.jp/character/afterglow/hazawa-tsugumi/
+  - date: "01-29"
+    kind: seiyuu
+    name: 佐仓绫音（美竹兰 役）
+    franchise: BanG Dream!
+    band: Afterglow
+    url: https://www.animatetimes.com/tag/details.php?id=1970
+  - date: "01-13"
+    kind: seiyuu
+    name: 三泽纱千香（青叶摩卡 役）
+    franchise: BanG Dream!
+    band: Afterglow
+    url: https://www.animatetimes.com/tag/details.php?id=2008
+  - date: "11-26"
+    kind: seiyuu
+    name: 加藤英美里（上原绯玛丽 役）
+    franchise: BanG Dream!
+    band: Afterglow
+    url: https://www.animatetimes.com/tag/details.php?id=287
+  - date: "07-16"
+    kind: seiyuu
+    name: 日笠阳子（宇田川巴 役）
+    franchise: BanG Dream!
+    band: Afterglow
+    url: https://www.animatetimes.com/tag/details.php?id=1047
+  - date: "12-16"
+    kind: seiyuu
+    name: 金元寿子（羽泽鸫 役）
+    franchise: BanG Dream!
+    band: Afterglow
+    url: https://www.animatetimes.com/tag/details.php?id=1099
+
+  # BanG Dream! — Pastel*Palettes
   - date: "12-27"
     kind: character
     name: 丸山彩
     franchise: BanG Dream!
     band: Pastel*Palettes
     role: Vo.
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/pastel-palettes/maruyama-aya/
+  - date: "03-20"
+    kind: character
+    name: 冰川日菜
+    franchise: BanG Dream!
+    band: Pastel*Palettes
+    role: Gt.
+    url: https://bang-dream.bushimo.jp/character/pastel-palettes/hikawa-hina/
+  - date: "04-06"
+    kind: character
+    name: 白鹭千圣
+    franchise: BanG Dream!
+    band: Pastel*Palettes
+    role: Ba.
+    url: https://bang-dream.bushimo.jp/character/pastel-palettes/shirasagi-chisato/
+  - date: "11-03"
+    kind: character
+    name: 大和麻弥
+    franchise: BanG Dream!
+    band: Pastel*Palettes
+    role: Dr.
+    url: https://bang-dream.bushimo.jp/character/pastel-palettes/yamato-maya/
+  - date: "06-27"
+    kind: character
+    name: 若宫伊芙
+    franchise: BanG Dream!
+    band: Pastel*Palettes
+    role: Key.
+    url: https://bang-dream.bushimo.jp/character/pastel-palettes/wakamiya-eve/
+  - date: "11-22"
+    kind: seiyuu
+    name: 前岛亚美（丸山彩 役）
+    franchise: BanG Dream!
+    band: Pastel*Palettes
+    url: https://www.animatetimes.com/tag/details.php?id=7838
+  - date: "08-10"
+    kind: seiyuu
+    name: 小泽亚李（冰川ヒナ 役）
+    franchise: BanG Dream!
+    band: Pastel*Palettes
+    url: https://www.animatetimes.com/tag/details.php?id=4919
+  - date: "12-19"
+    kind: seiyuu
+    name: 上坂堇（白鹭千圣 役）
+    franchise: BanG Dream!
+    band: Pastel*Palettes
+    url: https://www.animatetimes.com/tag/details.php?id=2497
+  - date: "06-18"
+    kind: seiyuu
+    name: 中上育实（大和麻弥 役）
+    franchise: BanG Dream!
+    band: Pastel*Palettes
+    url: https://www.animatetimes.com/tag/details.php?id=3118
+  - date: "09-14"
+    kind: seiyuu
+    name: 秦佐和子（若宫伊芙 役）
+    franchise: BanG Dream!
+    band: Pastel*Palettes
+    url: https://www.animatetimes.com/tag/details.php?id=4934
+
+  # BanG Dream! — Roselia
+  - date: "10-26"
+    kind: character
+    name: 凑友希那
+    franchise: BanG Dream!
+    band: Roselia
+    role: Vo.
+    url: https://bang-dream.bushimo.jp/character/roselia/minato-yukina/
+  - date: "03-20"
+    kind: character
+    name: 冰川纱夜
+    franchise: BanG Dream!
+    band: Roselia
+    role: Gt.
+    url: https://bang-dream.bushimo.jp/character/roselia/hikawa-sayo/
+  - date: "08-25"
+    kind: character
+    name: 今井莉莎
+    franchise: BanG Dream!
+    band: Roselia
+    role: Ba.
+    url: https://bang-dream.bushimo.jp/character/roselia/imai-lisa/
+  - date: "07-03"
+    kind: character
+    name: 宇田川亚子
+    franchise: BanG Dream!
+    band: Roselia
+    role: Dr.
+    url: https://bang-dream.bushimo.jp/character/roselia/udagawa-ako/
+  - date: "10-17"
+    kind: character
+    name: 白金燐子
+    franchise: BanG Dream!
+    band: Roselia
+    role: Key.
+    url: https://bang-dream.bushimo.jp/character/roselia/shirokane-rinko/
+  - date: "10-17"
+    kind: seiyuu
+    name: 相羽爱奈（凑友希那 役）
+    franchise: BanG Dream!
+    band: Roselia
+    url: https://www.animatetimes.com/tag/details.php?id=7098
+  - date: "03-16"
+    kind: seiyuu
+    name: 工藤晴香（冰川纱夜 役）
+    franchise: BanG Dream!
+    band: Roselia
+    url: https://www.animatetimes.com/tag/details.php?id=2697
+  - date: "09-12"
+    kind: seiyuu
+    name: 中岛由贵（今井莉莎 役）
+    franchise: BanG Dream!
+    band: Roselia
+    url: https://www.animatetimes.com/tag/details.php?id=7256
+  - date: "10-24"
+    kind: seiyuu
+    name: 樱川惠（宇田川亚子 役）
+    franchise: BanG Dream!
+    band: Roselia
+    url: https://www.s-inc.jp/megu-sakuragawa
+  - date: "02-08"
+    kind: seiyuu
+    name: 志崎桦音（白金燐子 役）
+    franchise: BanG Dream!
+    band: Roselia
+    url: https://www.animatetimes.com/tag/details.php?id=7546
+  - date: "06-24"
+    kind: seiyuu
+    name: 远藤祐里香（今井莉莎 原声优）
+    franchise: BanG Dream!
+    band: Roselia
+    url: https://ja.wikipedia.org/wiki/%E9%81%A0%E8%97%A4%E3%82%86%E3%82%8A%E3%81%8B
+  - date: "01-02"
+    kind: seiyuu
+    name: 明坂聪美（白金燐子 原声优）
+    franchise: BanG Dream!
+    band: Roselia
+    url: https://www.animatetimes.com/tag/details.php?id=752
+
+  # BanG Dream! — Hello, Happy World!
   - date: "08-08"
     kind: character
     name: 弦卷心
     franchise: BanG Dream!
     band: Hello, Happy World!
     role: Vo.
-    url: https://bang-dream.com/
-  - date: "06-19"
+    url: https://bang-dream.bushimo.jp/character/hello-happy-world/tsurumaki-kokoro/
+  - date: "02-28"
+    kind: character
+    name: 濑田薰
+    franchise: BanG Dream!
+    band: Hello, Happy World!
+    role: Gt.
+    url: https://bang-dream.bushimo.jp/character/hello-happy-world/seta-kaoru/
+  - date: "07-30"
+    kind: character
+    name: 北泽育美
+    franchise: BanG Dream!
+    band: Hello, Happy World!
+    role: Ba.
+    url: https://bang-dream.bushimo.jp/character/hello-happy-world/kitazawa-hagumi/
+  - date: "05-11"
+    kind: character
+    name: 松原花音
+    franchise: BanG Dream!
+    band: Hello, Happy World!
+    role: Dr.
+    url: https://bang-dream.bushimo.jp/character/hello-happy-world/matsubara-kanon/
+  - date: "10-01"
+    kind: character
+    name: 奥泽美咲（米歇尔）
+    franchise: BanG Dream!
+    band: Hello, Happy World!
+    role: DJ
+    url: https://bang-dream.bushimo.jp/character/hello-happy-world/okusawa-misaki/
+  - date: "10-12"
+    kind: seiyuu
+    name: 伊藤美来（弦卷心 役）
+    franchise: BanG Dream!
+    band: Hello, Happy World!
+    url: https://www.animatetimes.com/tag/details.php?id=3990
+  - date: "11-10"
+    kind: seiyuu
+    name: 田所梓（濑田薰 役）
+    franchise: BanG Dream!
+    band: Hello, Happy World!
+    url: https://www.animatetimes.com/tag/details.php?id=3014
+  - date: "08-18"
+    kind: seiyuu
+    name: 吉田有里（北泽育美 役）
+    franchise: BanG Dream!
+    band: Hello, Happy World!
+    url: https://www.animatetimes.com/tag/details.php?id=3283
+  - date: "03-15"
+    kind: seiyuu
+    name: 丰田萌绘（松原花音 役）
+    franchise: BanG Dream!
+    band: Hello, Happy World!
+    url: https://www.animatetimes.com/tag/details.php?id=4624
+  - date: "04-10"
+    kind: seiyuu
+    name: 黑泽朋世（奥泽美咲 役）
+    franchise: BanG Dream!
+    band: Hello, Happy World!
+    url: https://www.animatetimes.com/tag/details.php?id=1705
+
+  # BanG Dream! — Morfonica
+  - date: "02-19"
     kind: character
     name: 仓田真白
     franchise: BanG Dream!
     band: Morfonica
     role: Vo.
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/morfonica/kurata-mashiro/
+  - date: "12-16"
+    kind: character
+    name: 桐谷透子
+    franchise: BanG Dream!
+    band: Morfonica
+    role: Gt.
+    url: https://bang-dream.bushimo.jp/character/morfonica/kirigaya-toko/
+  - date: "06-16"
+    kind: character
+    name: 广町七深
+    franchise: BanG Dream!
+    band: Morfonica
+    role: Ba.
+    url: https://bang-dream.bushimo.jp/character/morfonica/hiromachi-nanami/
+  - date: "09-15"
+    kind: character
+    name: 二叶筑紫
+    franchise: BanG Dream!
+    band: Morfonica
+    role: Dr.
+    url: https://bang-dream.bushimo.jp/character/morfonica/futaba-tsukushi/
+  - date: "11-19"
+    kind: character
+    name: 八潮瑠唯
+    franchise: BanG Dream!
+    band: Morfonica
+    role: Vn.
+    url: https://bang-dream.bushimo.jp/character/morfonica/yashio-rui/
+  - date: "04-20"
+    kind: seiyuu
+    name: 进藤天音（仓田真白 役）
+    franchise: BanG Dream!
+    band: Morfonica
+    url: https://www.animatetimes.com/tag/details.php?id=7570
+  - date: "04-17"
+    kind: seiyuu
+    name: 直田姬奈（桐谷透子 役）
+    franchise: BanG Dream!
+    band: Morfonica
+    url: https://www.animatetimes.com/tag/details.php?id=9453
+  - date: "03-31"
+    kind: seiyuu
+    name: 西尾夕香（广町七深 役）
+    franchise: BanG Dream!
+    band: Morfonica
+    url: https://www.animatetimes.com/tag/details.php?id=9199
+  - date: "06-24"
+    kind: seiyuu
+    name: mika（二叶筑紫 役）
+    franchise: BanG Dream!
+    band: Morfonica
+    url: https://news.mynavi.jp/article/20210113-BanGDream/
+  - date: "10-19"
+    kind: seiyuu
+    name: Ayasa（八潮瑠唯 役）
+    franchise: BanG Dream!
+    band: Morfonica
+    url: https://ja.wikipedia.org/wiki/Ayasa
+
+  # BanG Dream! — RAISE A SUILEN
   - date: "01-13"
     kind: character
     name: LAYER（和奏瑞依）
     franchise: BanG Dream!
     band: RAISE A SUILEN
     role: Ba. & Vo.
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/raise-a-suilen/layer/
+  - date: "07-17"
+    kind: character
+    name: LOCK（朝日六花）
+    franchise: BanG Dream!
+    band: RAISE A SUILEN
+    role: Gt.
+    url: https://bang-dream.bushimo.jp/character/raise-a-suilen/lock/
+  - date: "05-12"
+    kind: character
+    name: MASKING（佐藤益木）
+    franchise: BanG Dream!
+    band: RAISE A SUILEN
+    role: Dr.
+    url: https://bang-dream.bushimo.jp/character/raise-a-suilen/masking/
+  - date: "03-25"
+    kind: character
+    name: PAREO（鸣原令王那）
+    franchise: BanG Dream!
+    band: RAISE A SUILEN
+    role: Key.
+    url: https://bang-dream.bushimo.jp/character/raise-a-suilen/pareo/
   - date: "12-07"
     kind: character
     name: CHU²（珠手知由）
     franchise: BanG Dream!
     band: RAISE A SUILEN
     role: DJ
-    url: https://bang-dream.com/
+    url: https://bang-dream.bushimo.jp/character/raise-a-suilen/chu2/
+  - date: "01-13"
+    kind: seiyuu
+    name: Raychell（和奏瑞依 役）
+    franchise: BanG Dream!
+    band: RAISE A SUILEN
+    url: https://www.animatetimes.com/tag/details.php?id=9461
+  - date: "02-03"
+    kind: seiyuu
+    name: 小原莉子（朝日六花 役）
+    franchise: BanG Dream!
+    band: RAISE A SUILEN
+    url: https://www.animatetimes.com/tag/details.php?id=6381
+  - date: "07-20"
+    kind: seiyuu
+    name: 夏芽（佐藤益木 役）
+    franchise: BanG Dream!
+    band: RAISE A SUILEN
+    url: https://ja.wikipedia.org/wiki/%E5%A4%8F%E8%8A%BD
+  - date: "05-22"
+    kind: seiyuu
+    name: 仓知玲凤（鸣原令王那 役）
+    franchise: BanG Dream!
+    band: RAISE A SUILEN
+    url: https://www.animatetimes.com/tag/details.php?id=9028
+  - date: "07-05"
+    kind: seiyuu
+    name: 纺木吏佐（珠手知由 役）
+    franchise: BanG Dream!
+    band: RAISE A SUILEN
+    url: https://www.animatetimes.com/tag/details.php?id=7568
+
+  # BanG Dream! — MyGO!!!!!
+  - date: "11-22"
+    kind: character
+    name: 高松灯
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    role: Vo.
+    url: https://bang-dream.bushimo.jp/character/mygo/takamatsu-tomori/
+  - date: "09-08"
+    kind: character
+    name: 千早爱音
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    role: Gt.
+    url: https://bang-dream.bushimo.jp/character/mygo/chihaya-anon/
+  - date: "02-22"
+    kind: character
+    name: 要乐奈
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    role: Gt.
+    url: https://bang-dream.bushimo.jp/character/mygo/kaname-rana/
+  - date: "05-27"
+    kind: character
+    name: 长崎爽世
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    role: Ba.
+    url: https://bang-dream.bushimo.jp/character/mygo/nagasaki-soyo/
+  - date: "08-09"
+    kind: character
+    name: 椎名立希
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    role: Dr.
+    url: https://bang-dream.bushimo.jp/character/mygo/shiina-taki/
+  - date: "03-26"
+    kind: seiyuu
+    name: 羊宫妃那（高松灯 役）
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    url: https://www.animatetimes.com/tag/details.php?id=12062
+  - date: "07-10"
+    kind: seiyuu
+    name: 立石凛（千早爱音 役）
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    url: https://www.animatetimes.com/tag/details.php?id=20566
+  - date: "01-05"
+    kind: seiyuu
+    name: 青木阳菜（要乐奈 役）
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    url: https://www.animatetimes.com/tag/details.php?id=20567
+  - date: "03-14"
+    kind: seiyuu
+    name: 小日向美香（长崎爽世 役）
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    url: https://www.animatetimes.com/tag/details.php?id=20568
+  - date: "05-15"
+    kind: seiyuu
+    name: 林鼓子（椎名立希 役）
+    franchise: BanG Dream!
+    band: MyGO!!!!!
+    url: https://www.animatetimes.com/tag/details.php?id=6803
+
+  # BanG Dream! — Ave Mujica
+  - date: "06-26"
+    kind: character
+    name: 三角初华（Doloris）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    role: Gt. & Vo.
+    url: https://bang-dream-on.bushimo.jp/character/avemujica/misumi-uika/
+  - date: "01-14"
+    kind: character
+    name: 若叶睦（Mortis）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    role: Gt.
+    url: https://bang-dream-on.bushimo.jp/character/avemujica/wakaba-mutsumi/
+  - date: "04-07"
+    kind: character
+    name: 八幡海铃（Timoris）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    role: Ba.
+    url: https://bang-dream-on.bushimo.jp/character/avemujica/yahata-umiri/
+  - date: "06-01"
+    kind: character
+    name: 祐天寺若麦（Amoris）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    role: Dr.
+    url: https://bang-dream-on.bushimo.jp/character/avemujica/yutenji-nyamu/
+  - date: "02-14"
+    kind: character
+    name: 丰川祥子（Oblivionis）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    role: Key.
+    url: https://bang-dream-on.bushimo.jp/character/avemujica/togawa-sakiko/
+  - date: "11-10"
+    kind: seiyuu
+    name: 佐佐木李子（三角初华 役）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    url: https://www.animatetimes.com/tag/details.php?id=6037
+  - date: "02-18"
+    kind: seiyuu
+    name: 渡濑结月（若叶睦 役）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    url: https://hibiki-cast.jp/hibiki_f/watase_yuzuki/
+  - date: "05-19"
+    kind: seiyuu
+    name: 冈田梦以（八幡海铃 役）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    url: https://ja.wikipedia.org/wiki/%E5%B2%A1%E7%94%B0%E5%A4%A2%E4%BB%A5
+  - date: "12-31"
+    kind: seiyuu
+    name: 米泽茜（祐天寺若麦 役）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    url: https://ja.wikipedia.org/wiki/%E7%B1%B3%E6%BE%A4%E8%8C%9C
+  - date: "09-10"
+    kind: seiyuu
+    name: 高尾奏音（丰川祥子 役）
+    franchise: BanG Dream!
+    band: Ave Mujica
+    url: https://www.animatetimes.com/tag/details.php?id=5775
+
+  # BanG Dream! — 夢限大みゅーたいぷ
+  # 虚拟乐队，按官方公开的成员生日收录。
+  - date: "08-16"
+    kind: character
+    name: 仲町あられ
+    franchise: BanG Dream!
+    band: 夢限大みゅーたいぷ
+    role: Vo.
+    url: https://bang-dream-on.bushimo.jp/character/yumemita/nakamachi-arale/
+  - date: "04-17"
+    kind: character
+    name: 宮永ののか
+    franchise: BanG Dream!
+    band: 夢限大みゅーたいぷ
+    role: Gt.
+    url: https://bang-dream-on.bushimo.jp/character/yumemita/miyanaga-nonoka/
+  - date: "02-07"
+    kind: character
+    name: 峰月律
+    franchise: BanG Dream!
+    band: 夢限大みゅーたいぷ
+    role: Gt.
+    url: https://bang-dream-on.bushimo.jp/character/yumemita/minetsuki-ritsu/
+  - date: "09-19"
+    kind: character
+    name: 藤都子
+    franchise: BanG Dream!
+    band: 夢限大みゅーたいぷ
+    role: Key.
+    url: https://bang-dream-on.bushimo.jp/character/yumemita/fuji-miyako/
+  - date: "11-04"
+    kind: character
+    name: 千石ユノ
+    franchise: BanG Dream!
+    band: 夢限大みゅーたいぷ
+    role: DJ & Mp.
+    url: https://bang-dream-on.bushimo.jp/character/yumemita/sengoku-yuno/
+
+  # BanG Dream! — millsage
+  # 药师寺李有的生日待核实。
+  - date: "03-12"
+    kind: character
+    name: 汐见萤
+    franchise: BanG Dream!
+    band: millsage
+    role: Key. & Vo.
+    url: https://bang-dream-on.bushimo.jp/character/millsage/shiomi-hotaru/
+  - date: "03-30"
+    kind: character
+    name: 伊泽なつめ
+    franchise: BanG Dream!
+    band: millsage
+    role: Gt.
+    url: https://bang-dream-on.bushimo.jp/character/millsage/izawa-natsume/
+  - date: "12-10"
+    kind: character
+    name: 琴平凪
+    franchise: BanG Dream!
+    band: millsage
+    role: Gt.
+    url: https://bang-dream-on.bushimo.jp/character/millsage/kotohira-nagi/
+  - date: "07-16"
+    kind: character
+    name: 滨崎まほろ
+    franchise: BanG Dream!
+    band: millsage
+    role: Ba.
+    url: https://bang-dream-on.bushimo.jp/character/millsage/hamasaki-mahoro/
+  - date: "10-24"
+    kind: character
+    name: 和泉朋花
+    franchise: BanG Dream!
+    band: millsage
+    role: Dr.
+    url: https://bang-dream-on.bushimo.jp/character/millsage/izumi-houka/
+  - date: "04-10"
+    kind: seiyuu
+    name: 千春（伊泽なつめ 役）
+    franchise: BanG Dream!
+    band: millsage
+    url: https://hibiki-cast.jp/hibiki_f/chiharu/
+  - date: "02-15"
+    kind: seiyuu
+    name: 結川あさき（琴平凪 役）
+    franchise: BanG Dream!
+    band: millsage
+    url: https://www.imenterprise.jp/profile.php?id=178
+  - date: "02-24"
+    kind: seiyuu
+    name: 伊駒ゆりえ（滨崎まほろ 役）
+    franchise: BanG Dream!
+    band: millsage
+    url: https://www.81produce.co.jp/actor_search/index.php/item?id=395
+  - date: "01-22"
+    kind: seiyuu
+    name: 咲川ひなの（和泉朋花 役）
+    franchise: BanG Dream!
+    band: millsage
+    url: https://stay-luck.com/talent/sakikawa-hinano/
+
+  # BanG Dream! — 一家 Dumb Rock!
+  # 凉泉樱花的生日待核实。
+  - date: "07-28"
+    kind: character
+    name: 须贺蕾叶
+    franchise: BanG Dream!
+    band: 一家 Dumb Rock!
+    role: Gt. & Vo.
+    url: https://bang-dream-on.bushimo.jp/character/ikka-dumb-rock/suga-raika/
+  - date: "10-04"
+    kind: character
+    name: 马桥心玖
+    franchise: BanG Dream!
+    band: 一家 Dumb Rock!
+    role: Gt. & Vo.
+    url: https://bang-dream-on.bushimo.jp/character/ikka-dumb-rock/mahashi-miku/
+  - date: "05-06"
+    kind: character
+    name: 矢仓蓬咲
+    franchise: BanG Dream!
+    band: 一家 Dumb Rock!
+    role: Ba.
+    url: https://bang-dream-on.bushimo.jp/character/ikka-dumb-rock/yakura-yomogi/
+  - date: "04-02"
+    kind: character
+    name: 梅里ちえり
+    franchise: BanG Dream!
+    band: 一家 Dumb Rock!
+    role: Dr.
+    url: https://bang-dream-on.bushimo.jp/character/ikka-dumb-rock/umezato-chieri/
+  - date: "03-05"
+    kind: character
+    name: 四宫宁月
+    franchise: BanG Dream!
+    band: 一家 Dumb Rock!
+    role: Key.
+    url: https://bang-dream-on.bushimo.jp/character/ikka-dumb-rock/shinomiya-shizuku/
+  - date: "11-19"
+    kind: seiyuu
+    name: 橘めい（须贺蕾叶 役）
+    franchise: BanG Dream!
+    band: 一家 Dumb Rock!
+    url: https://www.amuse.co.jp/artist/A9019/index.html
+  - date: "10-24"
+    kind: seiyuu
+    name: 花宫初奈（矢仓蓬咲 役）
+    franchise: BanG Dream!
+    band: 一家 Dumb Rock!
+    url: https://www.aoni.co.jp/search/hanamiya-niina.html
+  - date: "05-19"
+    kind: seiyuu
+    name: 菱川花菜（梅里ちえり 役）
+    franchise: BanG Dream!
+    band: 一家 Dumb Rock!
+    url: https://www.raccoon-dog.co.jp/talent/r20-hishikawa.html
+  - date: "03-05"
+    kind: seiyuu
+    name: 远野光（四宫宁月 役）
+    franchise: BanG Dream!
+    band: 一家 Dumb Rock!
+    url: https://www.animatetimes.com/tag/details.php?id=7569

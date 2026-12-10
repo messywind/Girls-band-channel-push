@@ -3,12 +3,14 @@ from __future__ import annotations
 import json
 import logging
 import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 
 import httpx
 
 from gbpush.config import MeowPushSettings
-from gbpush.models import PublishResult, TopicDigest
+from gbpush.models import ChannelPublication, PublishResult, TopicDigest
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +20,25 @@ MAX_BODY_BYTES = 2048
 MAX_URL_BYTES = 256
 MAX_IMAGE_BYTES = 256
 MAX_CONTENT_JSON_BYTES = 3072
+MAX_INLINE_RETRY_SECONDS = 65
+DEFAULT_UNPARSEABLE_RETRY_SECONDS = 300
+
+
+def parse_retry_after(header_value: str | None, *, now: datetime | None = None) -> int:
+    """Parse HTTP Retry-After (delta-seconds or HTTP-date) into seconds >= 5."""
+    raw = (header_value or "").strip()
+    if not raw:
+        return MAX_INLINE_RETRY_SECONDS
+    if raw.isdecimal():
+        return max(5, int(raw))
+    try:
+        dt = parsedate_to_datetime(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        ref = now or datetime.now(timezone.utc)
+        return max(5, int((dt - ref).total_seconds()))
+    except (TypeError, ValueError, OverflowError):
+        return DEFAULT_UNPARSEABLE_RETRY_SECONDS
 
 
 def json_escaped_utf8_len(text: str) -> int:
@@ -39,9 +60,10 @@ def truncate_json_utf8(text: str, max_bytes: int, suffix: str = "…") -> str:
     lines = cleaned.splitlines()
     if len(lines) > 1:
         kept: list[str] = []
+        line_budget = max_bytes - json_escaped_utf8_len("\n" + suffix)
         for line in lines:
             candidate = "\n".join([*kept, line])
-            if json_escaped_utf8_len(candidate) <= budget:
+            if json_escaped_utf8_len(candidate) <= line_budget:
                 kept.append(line)
             else:
                 break
@@ -116,6 +138,10 @@ def build_channel_content(
     return content
 
 
+def daily_idempotency_key(digest: TopicDigest, revision: int) -> str:
+    return f"daily-{digest.digest_date}-{digest.topic.slug}-v{revision}"
+
+
 class MeowPushChannelClient:
     def __init__(
         self,
@@ -123,12 +149,16 @@ class MeowPushChannelClient:
         *,
         http_client: httpx.Client | None = None,
         sleep_fn=time.sleep,
+        last_accepted_at: datetime | None = None,
     ) -> None:
         self.settings = settings
         self._own_client = http_client is None
         self._client = http_client or httpx.Client(timeout=20.0)
         self._sleep = sleep_fn
         self._last_publish_ts: float | None = None
+        if last_accepted_at is not None:
+            elapsed = (datetime.now(timezone.utc) - last_accepted_at).total_seconds()
+            self._last_publish_ts = time.monotonic() - max(0, elapsed)
 
     def close(self) -> None:
         if self._own_client:
@@ -156,9 +186,12 @@ class MeowPushChannelClient:
         revision: int = 1,
         dry_run: bool = False,
         max_retries: int = 2,
+        idempotency_key: str | None = None,
+        publication: ChannelPublication | None = None,
+        send_before: datetime | None = None,
     ) -> PublishResult:
         topic = digest.topic
-        idempotency_key = f"daily-{digest.digest_date}-{topic.slug}-v{revision}"
+        idempotency_key = idempotency_key or daily_idempotency_key(digest, revision)
 
         if not digest.entries and not topic.push_when_empty:
             return PublishResult(
@@ -167,14 +200,8 @@ class MeowPushChannelClient:
                 idempotency_key=idempotency_key,
             )
 
-        content = build_channel_content(
-            title=digest.title,
-            body=digest.body,
-            url=digest.url,
-            image=digest.image_url,
-        )
-
         if dry_run:
+            content = self._digest_content(digest)
             logger.info("[DRY-RUN] topic=%s title=%s bytes=%d", topic.slug, content.get("title"), len(content["body"].encode("utf-8")))
             return PublishResult(
                 topic_slug=topic.slug,
@@ -188,9 +215,13 @@ class MeowPushChannelClient:
                 status="error",
                 idempotency_key=idempotency_key,
                 error="MEOWPUSH_CHANNEL_KEY 未配置或格式不是 mpch 开头",
+                retryable=True,
+                auth_error=True,
+                definitely_rejected=True,
             )
 
-        if not topic.topic_id:
+        publication = publication or self.prepare_publication(digest)
+        if publication is None:
             return PublishResult(
                 topic_slug=topic.slug,
                 status="skipped",
@@ -198,11 +229,7 @@ class MeowPushChannelClient:
                 error=f"未配置环境变量 {topic.env_var}",
             )
 
-        payload = {
-            "topic_id": topic.topic_id,
-            "content": content,
-            "ttl_seconds": self.settings.ttl_seconds,
-        }
+        payload = publication.model_dump()
         headers = {
             "Authorization": f"Bearer {self.settings.channel_key}",
             "Content-Type": "application/json",
@@ -213,10 +240,27 @@ class MeowPushChannelClient:
         self._respect_interval()
 
         last_err = ""
+        retry_after: int | None = None
+        retryable = True
+        auth_error = False
+        definitely_rejected = False
+        uncertain_attempt = False
         for attempt in range(max_retries + 1):
+            if send_before is not None and datetime.now(timezone.utc) >= send_before:
+                return PublishResult(
+                    topic_slug=topic.slug,
+                    status="expired",
+                    idempotency_key=idempotency_key,
+                    definitely_rejected=not uncertain_attempt,
+                )
+            retry_after = None
+            retryable = True
+            auth_error = False
+            definitely_rejected = False
             try:
                 resp = self._client.post(endpoint, headers=headers, json=payload)
             except httpx.HTTPError as exc:
+                uncertain_attempt = True
                 last_err = f"network_error: {exc}"
                 if attempt < max_retries:
                     self._sleep(5 * (attempt + 1))
@@ -225,7 +269,13 @@ class MeowPushChannelClient:
 
             if resp.status_code == 202:
                 self._last_publish_ts = time.monotonic()
-                data = resp.json()
+                try:
+                    data = resp.json()
+                except ValueError:
+                    data = None
+                if not isinstance(data, dict) or not data.get("notification_id"):
+                    last_err = "HTTP 202: 受理响应缺少 notification_id"
+                    break
                 return PublishResult(
                     topic_slug=topic.slug,
                     status="accepted",
@@ -234,16 +284,25 @@ class MeowPushChannelClient:
                     accounts=data.get("accounts"),
                 )
 
-            if resp.status_code in (429, 503) and attempt < max_retries:
-                retry_after = int(resp.headers.get("Retry-After", "65"))
-                logger.warning(
-                    "MeowPush 返回 %d，沿用 Idempotency-Key=%s 退避 %ds 重试",
-                    resp.status_code,
-                    idempotency_key,
-                    retry_after,
-                )
-                self._sleep(max(5, retry_after))
-                continue
+            if resp.status_code in (429, 503):
+                uncertain_attempt |= resp.status_code == 503
+                definitely_rejected = not uncertain_attempt
+                retry_after = parse_retry_after(resp.headers.get("Retry-After"))
+                if attempt < max_retries and retry_after <= MAX_INLINE_RETRY_SECONDS:
+                    logger.warning(
+                        "MeowPush 返回 %d，沿用 Idempotency-Key=%s 退避 %ds 重试",
+                        resp.status_code,
+                        idempotency_key,
+                        retry_after,
+                    )
+                    self._sleep(retry_after)
+                    continue
+            elif resp.status_code in (401, 403):
+                auth_error = True
+                retryable = True
+                definitely_rejected = not uncertain_attempt
+            elif 400 <= resp.status_code < 500:
+                retryable = False
 
             last_err = f"HTTP {resp.status_code}: {resp.text[:300]}"
             break
@@ -253,6 +312,25 @@ class MeowPushChannelClient:
             status="error",
             idempotency_key=idempotency_key,
             error=last_err,
+            retry_after=retry_after,
+            retryable=retryable,
+            auth_error=auth_error,
+            definitely_rejected=definitely_rejected,
+        )
+
+    @staticmethod
+    def _digest_content(digest: TopicDigest) -> dict[str, str]:
+        return build_channel_content(
+            title=digest.title, body=digest.body, url=digest.url, image=digest.image_url
+        )
+
+    def prepare_publication(self, digest: TopicDigest) -> ChannelPublication | None:
+        if not digest.topic.topic_id:
+            return None
+        return ChannelPublication(
+            topic_id=digest.topic.topic_id,
+            content=self._digest_content(digest),
+            ttl_seconds=self.settings.ttl_seconds,
         )
 
     def send_owner_alert(self, title: str, body: str) -> bool:

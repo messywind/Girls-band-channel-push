@@ -91,10 +91,30 @@ class TopicDigest(BaseModel):
     entries: list[DigestEntry] = Field(default_factory=list)
 
 
+class ChannelPublication(BaseModel):
+    topic_id: str
+    content: dict[str, str]
+    ttl_seconds: int
+
+
+class RealtimeBatch(BaseModel):
+    digest: TopicDigest
+    idempotency_key: str
+    publication: ChannelPublication
+    retry_at: datetime | None = None
+    attempts: int = 0
+    first_failed_at: datetime | None = None
+    can_refresh: bool = False
+
+
 class PublishResult(BaseModel):
     topic_slug: str
-    status: Literal["dry_run", "skipped", "accepted", "error"]
+    status: Literal["dry_run", "skipped", "accepted", "error", "expired"]
     notification_id: str | None = None
     idempotency_key: str | None = None
     accounts: int | None = None
     error: str | None = None
+    retry_after: int | None = None
+    retryable: bool = True
+    auth_error: bool = False
+    definitely_rejected: bool = False

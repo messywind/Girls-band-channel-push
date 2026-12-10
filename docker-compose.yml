@@ -9,7 +9,7 @@ services:
       - ./config:/app/config:ro
       - ./data:/app/data
       - ./site:/app/site
-    # 配合宿主机 cron 调用：`docker compose run --rm gbpush run-daily --no-publish-site`
+    # 配合宿主机 cron 调用：`docker compose run --rm gbpush run-realtime`
     profiles: ["cli"]
 
   # 可选：如果服务器还没有 RSSHub，可用 `docker compose --profile bundled-rsshub up -d` 单独拉起
