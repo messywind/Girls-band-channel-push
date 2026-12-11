@@ -50,6 +50,247 @@ collectors:
     enabled: true
     lookback_hours: 36
     feeds:
+      - id: x_bang_dream_official
+        name: BanG Dream! 官方 X
+        franchise: BanG Dream!
+        default_topic: official_live
+        url: "${RSSHUB_BASE_URL}/twitter/user/bang_dream_info"
+        enabled: true
+
+      - id: x_girls_band_cry_official
+        name: GIRLS BAND CRY 官方 X
+        franchise: GIRLS BAND CRY
+        default_topic: official_live
+        url: "${RSSHUB_BASE_URL}/twitter/user/girlsbandcry"
+        enabled: true
+
+      - id: x_bocchi_rocks_official
+        name: 孤独摇滚！官方 X
+        franchise: 孤独摇滚！
+        default_topic: official_live
+        url: "${RSSHUB_BASE_URL}/twitter/user/BTR_anime"
+        enabled: true
+
+      # Poppin'Party 声优公开账号
+      - id: x_seiyuu_aimi_sound
+        name: 愛美（Poppin'Party 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/aimi_sound"
+        enabled: true
+
+      - id: x_seiyuu_rimi_nsmt
+        name: 西本りみ（Poppin'Party 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/Rimi_nsmt"
+        enabled: true
+
+      - id: x_seiyuu_ayakaohashi
+        name: 大橋彩香（Poppin'Party 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/AyakaOhashi"
+        enabled: true
+
+      - id: x_seiyuu_ayasa_ito
+        name: 伊藤彩沙（Poppin'Party 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/ayasa_ito"
+        enabled: true
+
+      # Roselia 声优公开账号
+      - id: x_seiyuu_aibaaiai
+        name: 相羽あいな（Roselia 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/aibaaiai"
+        enabled: true
+
+      - id: x_seiyuu_kudoharuka910
+        name: 工藤晴香（Roselia 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/kudoharuka910"
+        enabled: true
+
+      - id: x_seiyuu_yuki_nakashim
+        name: 中島由貴（Roselia 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/Yuki_Nakashim"
+        enabled: true
+
+      - id: x_seiyuu_sakuragawa_megu
+        name: 櫻川めぐ（Roselia 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/sakuragawa_megu"
+        enabled: true
+
+      - id: x_seiyuu_kanon_shizaki
+        name: 志崎樺音（Roselia 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/Kanon_Shizaki"
+        enabled: true
+
+      # RAISE A SUILEN 声优公开账号
+      - id: x_seiyuu_riko_kohara
+        name: 小原莉子（RAISE A SUILEN 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/riko_kohara"
+        enabled: true
+
+      # Morfonica 声优公开账号
+      - id: x_seiyuu_amane_bushi
+        name: 進藤あまね（Morfonica 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/amane_bushi"
+        enabled: true
+
+      # MyGO!!!!! 声优公开账号
+      - id: x_seiyuu_hina_youmiya
+        name: 羊宮妃那（MyGO!!!!! 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/Hina_Youmiya"
+        enabled: true
+
+      - id: x_seiyuu_ttisrn_0710
+        name: 立石凛（MyGO!!!!! 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/ttisrn_0710"
+        enabled: true
+
+      - id: x_seiyuu_aoki__hina
+        name: 青木陽菜（MyGO!!!!! 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/aoki__hina"
+        enabled: true
+
+      - id: x_seiyuu_cocohayashi515
+        name: 林鼓子（MyGO!!!!! 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/cocohayashi515"
+        enabled: true
+
+      # Ave Mujica 声优公开账号
+      - id: x_seiyuu_sasakirico
+        name: 佐々木李子（Ave Mujica 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/sasakirico"
+        enabled: true
+
+      - id: x_seiyuu_watase_yuzuki
+        name: 渡瀬結月（Ave Mujica 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/Watase_Yuzuki"
+        enabled: true
+
+      - id: x_seiyuu_okada_mei0519
+        name: 岡田夢以（Ave Mujica 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/okada_mei0519"
+        enabled: true
+
+      - id: x_seiyuu_kanon_takao
+        name: 高尾奏音（Ave Mujica 声优 X）
+        franchise: BanG Dream!
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/kanon_takao"
+        enabled: true
+
+      # TOGENASHI TOGEARI 声优公开账号
+      - id: x_seiyuu_rina_togetoge
+        name: 理名（TOGENASHI TOGEARI 声优 X）
+        franchise: GIRLS BAND CRY
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/rina_togetoge"
+        enabled: true
+
+      - id: x_seiyuu_yuri_togetoge
+        name: 夕莉（TOGENASHI TOGEARI 声优 X）
+        franchise: GIRLS BAND CRY
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/yuri_togetoge"
+        enabled: true
+
+      - id: x_seiyuu_mirei_togetoge
+        name: 美怜（TOGENASHI TOGEARI 声优 X）
+        franchise: GIRLS BAND CRY
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/mirei_togetoge"
+        enabled: true
+
+      - id: x_seiyuu_natsu_togetoge
+        name: 凪都（TOGENASHI TOGEARI 声优 X）
+        franchise: GIRLS BAND CRY
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/natsu_togetoge"
+        enabled: true
+
+      - id: x_seiyuu_shuri_togetoge
+        name: 朱李（TOGENASHI TOGEARI 声优 X）
+        franchise: GIRLS BAND CRY
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/shuri_togetoge"
+        enabled: true
+
+      # Diamond Dust 声优公开账号
+      - id: x_seiyuu_misato_matsuoka
+        name: 松岡美里（Diamond Dust 声优 X）
+        franchise: GIRLS BAND CRY
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/misato_matsuoka"
+        enabled: true
+
+      - id: x_seiyuu_miyamo_0509
+        name: 宮白桃子（Diamond Dust 声优 X）
+        franchise: GIRLS BAND CRY
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/miyamo_0509"
+        enabled: true
+
+      # 结束乐队 声优公开账号
+      - id: x_seiyuu_yopipi555
+        name: 青山吉能（结束乐队 声优 X）
+        franchise: 孤独摇滚！
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/Yopipi555"
+        enabled: true
+
+      - id: x_seiyuu_s_suzushiro
+        name: 鈴代紗弓（结束乐队 声优 X）
+        franchise: 孤独摇滚！
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/s_suzushiro"
+        enabled: true
+
+      - id: x_seiyuu_mizuno_saku
+        name: 水野朔（结束乐队 声优 X）
+        franchise: 孤独摇滚！
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/mizuno_saku"
+        enabled: true
+
+      # SICK HACK 声优公开账号
+      - id: x_seiyuu_sally_amaki
+        name: 天城サリー（SICK HACK 声优 X）
+        franchise: 孤独摇滚！
+        default_topic: social_fanwork
+        url: "${RSSHUB_BASE_URL}/twitter/user/Sally_Amaki"
+        enabled: true
+
       # --- 示例模板（按需填入你的真实 List ID / UID 后取消 enabled: false） ---
       - id: x_list_official
         name: X 官方与企划聚合 List
